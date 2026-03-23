@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Safe Place</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.4; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(45deg); opacity: 0; }
+        }
+        .floating-heart {
+            position: absolute;
+            color: #fbcfe8;
+            animation: floatUp linear infinite;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #fecdd3; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-[#FFFAF8] text-stone-700 min-h-[100dvh] flex flex-col items-center relative overflow-x-hidden selection:bg-rose-100 selection:text-rose-900 antialiased">
+
+    <div id="hearts-layer" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <nav class="w-full p-6 flex justify-between items-center z-20 max-w-md mx-auto">
+        <div class="text-rose-300 tracking-tighter text-lg font-medium opacity-70 cursor-default">
+            S
+        </div>
+        <button id="music-toggle" class="w-10 h-10 rounded-full flex items-center justify-center bg-white/40 backdrop-blur-sm border border-rose-50 text-rose-400 hover:text-rose-500 hover:bg-white/60 transition-all duration-300 focus:outline-none">
+            <iconify-icon id="music-icon" icon="solar:music-note-linear" width="20"></iconify-icon>
+        </button>
+        <audio id="bg-music" loop>
+            <source src="data:audio/mp3;base64,//NExAAAAANIAAAAAExBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq" type="audio/mpeg">
+        </audio>
+    </nav>
+
+    <main class="max-w-md w-full px-6 relative z-10 flex flex-col items-center text-center flex-grow pt-4 pb-8">
+        
+        <div class="mb-10 flex flex-col items-center">
+            <div class="w-16 h-16 bg-gradient-to-tr from-rose-100 to-orange-50 rounded-full flex items-center justify-center mb-6 shadow-sm shadow-rose-100/50 border border-white/60">
+                <iconify-icon icon="solar:heart-angle-linear" class="text-rose-400 text-3xl"></iconify-icon>
+            </div>
+            <h1 class="text-3xl font-medium tracking-tight text-[#4A3B3C] mb-3">Hey you... come here ❤️</h1>
+            <p class="text-base text-[#8A797A] font-light max-w-[260px]">This is your safe place. No stress. Just comfort.</p>
+        </div>
+
+        <div class="w-full flex flex-col gap-5 items-center">
+            
+            <!-- Hug Section -->
+            <div class="w-full flex flex-col items-center">
+                <button id="hug-btn" class="group relative px-8 py-4 w-full max-w-[280px] bg-gradient-to-b from-white to-[#FFF5F5] backdrop-blur-md border border-rose-100 rounded-full text-[#6B5A5B] font-medium tracking-wide shadow-sm shadow-rose-100/40 hover:shadow-md hover:shadow-rose-100/60 hover:-translate-y-0.5 transition-all duration-300 active:scale-95 active:translate-y-0 flex items-center justify-center gap-3 overflow-hidden">
+                    <div class="absolute inset-0 bg-rose-50/0 group-hover:bg-rose-50/50 transition-colors duration-300"></div>
+                    <span class="relative z-10">Click when you need a hug</span>
+                    <iconify-icon icon="solar:hand-heart-linear" class="text-rose-400 relative z-10 text-xl group-hover:scale-110 transition-transform duration-300"></iconify-icon>
+                </button>
+                <div id="hug-wrapper" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out w-full max-w-[320px]">
+                    <div class="overflow-hidden flex flex-col items-center">
+                        <div id="hug-container" class="flex flex-col items-center opacity-0 transition-opacity duration-500 pt-5 pb-2">
+                            <span class="text-4xl mb-3 drop-shadow-sm">🫂</span>
+                            <p id="hug-message-text" class="text-base text-[#5C4A4B] font-medium leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flower Section -->
+            <div class="w-full flex flex-col items-center">
+                <button id="flower-btn" class="group relative px-8 py-4 w-full max-w-[280px] bg-gradient-to-b from-white to-[#FFF5F5] backdrop-blur-md border border-rose-100 rounded-full text-[#6B5A5B] font-medium tracking-wide shadow-sm shadow-rose-100/40 hover:shadow-md hover:shadow-rose-100/60 hover:-translate-y-0.5 transition-all duration-300 active:scale-95 active:translate-y-0 flex items-center justify-center gap-3 overflow-hidden">
+                    <div class="absolute inset-0 bg-rose-50/0 group-hover:bg-rose-50/50 transition-colors duration-300"></div>
+                    <span class="relative z-10">This one’s for you.. 👉🏻👈🏻</span>
+                </button>
+                <div id="flower-wrapper" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out w-full max-w-[320px]">
+                    <div class="overflow-hidden flex flex-col items-center">
+                        <div id="flower-container" class="flex flex-col items-center opacity-0 transition-opacity duration-500 pt-5 pb-2">
+                            <span class="text-6xl mb-4 drop-shadow-sm">💐</span>
+                            <p class="text-base text-[#5C4A4B] font-medium leading-relaxed">This is for my strongest gurl</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hold Section -->
+            <div class="w-full flex flex-col items-center">
+                <button id="hold-btn" class="group relative px-8 py-4 w-full max-w-[280px] bg-gradient-to-b from-white to-[#FFF5F5] backdrop-blur-md border border-rose-100 rounded-full text-[#6B5A5B] font-medium tracking-wide shadow-sm shadow-rose-100/40 hover:shadow-md hover:shadow-rose-100/60 hover:-translate-y-0.5 transition-all duration-300 active:scale-95 active:translate-y-0 flex items-center justify-center gap-3 overflow-hidden">
+                    <div class="absolute inset-0 bg-rose-50/0 group-hover:bg-rose-50/50 transition-colors duration-300"></div>
+                    <span class="relative z-10">Hold this for a moment 🫶</span>
+                </button>
+                <div id="hold-wrapper" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out w-full max-w-[320px]">
+                    <div class="overflow-hidden flex flex-col items-center">
+                        <div id="hold-container" class="flex flex-col items-center opacity-0 transition-opacity duration-500 pt-5 pb-2">
+                            <span class="text-6xl mb-4 drop-shadow-sm">🤝</span>
+                            <p class="text-base text-[#5C4A4B] font-medium leading-relaxed">See? I’m right here. You’re not alone.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="w-full max-w-md px-6 relative z-20 flex flex-col items-center pb-8 mt-auto">
+        <div class="w-full flex flex-col items-center mb-10">
+            <button id="emergency-btn" class="text-sm text-rose-400/80 hover:text-rose-500 transition-colors font-light flex items-center gap-2 pb-1 border-b border-rose-200/50 hover:border-rose-300">
+                <iconify-icon icon="solar:medical-kit-linear"></iconify-icon>
+                Click if it's really bad
+            </button>
+
+            <div id="emergency-wrapper" class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-in-out w-full mt-2">
+                <div class="overflow-hidden">
+                    <div id="emergency-card" class="bg-white/60 backdrop-blur-xl border border-rose-100/60 p-6 rounded-[24px] shadow-lg shadow-rose-100/20 text-left opacity-0 transform scale-95 transition-all duration-500 mt-4 mb-2">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-8 h-8 rounded-full bg-rose-50 flex items-center justify-center text-rose-500">
+                                <iconify-icon icon="solar:cup-hot-linear"></iconify-icon>
+                            </div>
+                            <p class="font-medium text-[#4A3B3C]">Take a deep breath.</p>
+                        </div>
+                        <p class="text-sm text-[#8A797A] font-light leading-relaxed">
+                            Drink some water, lie down, and close your eyes. Put a warm pad on your tummy. I'm here for you always, and this feeling will pass.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-xs text-rose-300/60 font-light tracking-wide">Made with care for someone very special ❤️</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const messages = [
+                "It’s okay to feel off today, I’ve got you.",
+                "You don’t have to be strong with me.",
+                "Rest, I’m right here.",
+                "Even your worst days don’t change how special you are.",
+                "Take all the time you need. I'm not going anywhere.",
+                "Sending you the biggest, warmest hug right now.",
+                "You are safe, you are loved, and you are wonderful.",
+                "Close your eyes and just breathe. I've got everything else.",
+                "It's just a bad day, not a bad life. I'm here for you.",
+                "Wrap yourself in a blanket and know you are cherished.",
+                "Your comfort is my priority today. Please relax.",
+                "I'm so proud of you, even when you're just resting."
+            ];
+
+            const hugBtn = document.getElementById('hug-btn');
+            const hugWrapper = document.getElementById('hug-wrapper');
+            const hugContainer = document.getElementById('hug-container');
+            const hugMessageText = document.getElementById('hug-message-text');
+
+            const flowerBtn = document.getElementById('flower-btn');
+            const flowerWrapper = document.getElementById('flower-wrapper');
+            const flowerContainer = document.getElementById('flower-container');
+
+            const holdBtn = document.getElementById('hold-btn');
+            const holdWrapper = document.getElementById('hold-wrapper');
+            const holdContainer = document.getElementById('hold-container');
+
+            const emergencyBtn = document.getElementById('emergency-btn');
+            const emergencyWrapper = document.getElementById('emergency-wrapper');
+            const emergencyCard = document.getElementById('emergency-card');
+
+            const musicToggle = document.getElementById('music-toggle');
+            const musicIcon = document.getElementById('music-icon');
+            const bgMusic = document.getElementById('bg-music');
+            const heartsLayer = document.getElementById('hearts-layer');
+
+            let isHugOpen = false;
+            let isFlowerOpen = false;
+            let isHoldOpen = false;
+            let isEmergencyOpen = false;
+            let isMusicPlaying = false;
+            let lastMessageIndex = -1;
+
+            function createHearts() {
+                const numHearts = 15;
+                for (let i = 0; i < numHearts; i++) {
+                    const heart = document.createElement('iconify-icon');
+                    heart.setAttribute('icon', Math.random() > 0.5 ? 'solar:heart-bold' : 'solar:heart-linear');
+                    heart.className = 'floating-heart';
+                    
+                    const leftPos = Math.random() * 100;
+                    const duration = 10 + Math.random() * 15;
+                    const delay = Math.random() * 20;
+                    const size = 0.75 + Math.random() * 1.5; 
+
+                    heart.style.left = `${leftPos}%`;
+                    heart.style.animationDuration = `${duration}s`;
+                    heart.style.animationDelay = `${delay}s`;
+                    heart.style.fontSize = `${size}rem`;
+
+                    heartsLayer.appendChild(heart);
+                }
+            }
+            createHearts();
+
+            hugBtn.addEventListener('click', () => {
+                if (!isHugOpen) {
+                    isHugOpen = true;
+                    hugWrapper.style.gridTemplateRows = '1fr';
+                }
+                
+                hugContainer.style.opacity = '0';
+                
+                setTimeout(() => {
+                    let newIndex;
+                    do {
+                        newIndex = Math.floor(Math.random() * messages.length);
+                    } while (newIndex === lastMessageIndex && messages.length > 1);
+                    
+                    lastMessageIndex = newIndex;
+                    hugMessageText.textContent = messages[newIndex];
+                    
+                    hugContainer.style.opacity = '1';
+                }, 300); 
+            });
+
+            flowerBtn.addEventListener('click', () => {
+                isFlowerOpen = !isFlowerOpen;
+                if (isFlowerOpen) {
+                    flowerWrapper.style.gridTemplateRows = '1fr';
+                    setTimeout(() => {
+                        flowerContainer.style.opacity = '1';
+                    }, 150);
+                } else {
+                    flowerContainer.style.opacity = '0';
+                    setTimeout(() => {
+                        flowerWrapper.style.gridTemplateRows = '0fr';
+                    }, 300);
+                }
+            });
+
+            holdBtn.addEventListener('click', () => {
+                isHoldOpen = !isHoldOpen;
+                if (isHoldOpen) {
+                    holdWrapper.style.gridTemplateRows = '1fr';
+                    setTimeout(() => {
+                        holdContainer.style.opacity = '1';
+                    }, 150);
+                } else {
+                    holdContainer.style.opacity = '0';
+                    setTimeout(() => {
+                        holdWrapper.style.gridTemplateRows = '0fr';
+                    }, 300);
+                }
+            });
+
+            emergencyBtn.addEventListener('click', () => {
+                isEmergencyOpen = !isEmergencyOpen;
+                
+                if (isEmergencyOpen) {
+                    emergencyWrapper.style.gridTemplateRows = '1fr';
+                    emergencyBtn.classList.add('text-rose-600');
+                    setTimeout(() => {
+                        emergencyCard.classList.remove('opacity-0', 'scale-95');
+                        emergencyCard.classList.add('opacity-100', 'scale-100');
+                    }, 100);
+                } else {
+                    emergencyCard.classList.remove('opacity-100', 'scale-100');
+                    emergencyCard.classList.add('opacity-0', 'scale-95');
+                    emergencyBtn.classList.remove('text-rose-600');
+                    setTimeout(() => {
+                        emergencyWrapper.style.gridTemplateRows = '0fr';
+                    }, 300);
+                }
+            });
+
+            musicToggle.addEventListener('click', () => {
+                isMusicPlaying = !isMusicPlaying;
+                
+                if (isMusicPlaying) {
+                    musicIcon.setAttribute('icon', 'solar:music-notes-linear');
+                    musicToggle.classList.add('bg-rose-50', 'text-rose-500');
+                    bgMusic.play().catch(() => {});
+                } else {
+                    musicIcon.setAttribute('icon', 'solar:music-note-linear');
+                    musicToggle.classList.remove('bg-rose-50', 'text-rose-500');
+                    bgMusic.pause();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
